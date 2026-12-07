@@ -124,7 +124,14 @@ def pager(parts, i, base):
     return f'<nav class="parts" aria-label="Parts">{strip}</nav>', pn
 
 
+def canonical(path):
+    """Absolute www URL of the clean (trailing-slash) address of public/<dir>/index.html."""
+    rel = path.relative_to(PUBLIC).parent.as_posix().strip(".")
+    return SITE + "/" + (rel + "/" if rel else "")
+
+
 def write(path, html):
+    html = html.replace('<link rel="icon"', f'<link rel="canonical" href="{canonical(path)}">\n<link rel="icon"', 1)
     check_clean(html, str(path))
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(html, encoding="utf-8")
