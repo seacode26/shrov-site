@@ -323,7 +323,10 @@ SITE = "https://www.shrov.com"
 
 def write_sitemap():
     """sitemap.xml for search engines: every page (index.html), no dates so the build stays reproducible."""
-    urls = sorted(SITE + "/" + str(p.parent.relative_to(PUBLIC)).replace(".", "").strip("/") for p in PUBLIC.rglob("index.html"))
+    # apps/: pages a third party requires to exist (Google's OAuth app home, privacy and terms), not site content:
+    # left out of the sitemap and marked noindex
+    urls = sorted(SITE + "/" + str(p.parent.relative_to(PUBLIC)).replace(".", "").strip("/") for p in PUBLIC.rglob("index.html")
+                  if not p.relative_to(PUBLIC).as_posix().startswith("apps/"))
     urls = [u if u.endswith("/") else u + "/" for u in urls]
     body = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
     (PUBLIC / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'

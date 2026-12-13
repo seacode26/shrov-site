@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xdrive — shrov</title>
+<meta name="description" content="xdrive: a personal file-relay tool that uses its owner's own Google Drive.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.shrov.com/apps/xdrive/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav class="site"><a class="mark" href="/">shrov</a><span><a href="/paper/">Paper</a><a href="/notebook/">Notebook</a><a href="/about/">About</a><a href="/about/#contact">Contact</a></span></nav>
+<div class="wrap">
+
+<header class="mast">
+  <p class="eyebrow">Apps</p>
+  <h1>xdrive</h1>
+  <p class="deck">A personal tool that relays data between two of its owner's own computers by exchanging small, short-lived files in one folder of the owner's own Google Drive.</p>
+</header>
+
+<section>
+  <div class="sechead"><h2>What it does</h2></div>
+  <p>xdrive is used by the author of this site, and by no one else. It signs in to one Google account that belongs to the author, writes small temporary files into one Drive folder of that account, reads the files written there by the author's other computer, and deletes them when they expire. It does not read or change any other file.</p>
+  <p>It is built on the open-source Xray-core software and uses the Google Drive API with the <code>drive</code> scope, which Google requires to work with a folder that was created by hand.</p>
+</section>
+
+<section>
+  <div class="sechead"><h2>Who can use it</h2></div>
+  <p>Only its owner. It is not offered as a service, has no sign-up, and asks no one else for access to their Google account.</p>
+  <p>See the <a href="/apps/xdrive/privacy/">privacy policy</a> and <a href="/apps/xdrive/terms/">terms of service</a>. Questions: <a href="mailto:notes@shrov.com">notes@shrov.com</a>.</p>
+</section>
+
+<footer>
+  <p><a href="/apps/xdrive/">xdrive</a> · <a href="/apps/xdrive/privacy/">Privacy</a> · <a href="/apps/xdrive/terms/">Terms</a> · shrov.com. Nothing on this site is investment advice.</p>
+</footer>
+</div>
+</body>
+</html>
